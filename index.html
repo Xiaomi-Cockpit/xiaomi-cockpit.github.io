@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/brand/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://xiaomi-cockpit.github.io/assets/brand/icon-512.png">
-<link rel="stylesheet" href="assets/style.css?v=202611061200">
+<link rel="stylesheet" href="assets/style.css?v=202701010700">
 <script>
   /* set the theme before the page paints, so there is no flash */
   (function () {
@@ -60,7 +60,7 @@
     <div class="reveal">
       <p class="tiny">Community app for Xiaomi interconnectivity</p>
       <h1>A glass cockpit for your Xiaomi car screen</h1>
-      <p class="sub">Version 5 brings the Immersive UI: the live map fills the whole car screen, and your clock, music, apps and trip float over it as glass. Made for the Xiaomi phone-to-car connection (Xiaomi interconnectivity), free and community built.</p>
+      <p class="sub">The live map fills the whole car screen, and your clock, music, apps and trip float over it as glass. New in version 6: on a rooted phone, Root mode runs any navigation app on the dashboard, without an API key. Made for the Xiaomi phone-to-car connection (Xiaomi interconnectivity), free and community built.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/xiaomi-cockpit/xiaomi-cockpit.github.io/releases/latest/download/Xiaomi-Cockpit.apk"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>Download the APK</a>
         <a class="btn ghost glass" href="guide.html"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-book"/></svg>Read the user guide</a>
@@ -136,7 +136,9 @@
     </div>
     <div class="grid f3">
       <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-screens"/></svg></span>Immersive UI</h3>
-        <p>New in 5.0: the live map fills the whole screen, in every size, and the clock, music, dock and trip float over it as frosted glass. The map's camera keeps your car in the open part of the map between the cards.</p></article>
+        <p>The live map fills the whole screen, in every size, and the clock, music, dock and trip float over it as frosted glass. The map's camera keeps your car in the open part of the map between the cards. This view belongs to the dashboard's own map; a navigation app in Root mode stays in its own space.</p></article>
+      <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-route"/></svg></span>Root mode</h3>
+        <p>New in 6.0, for rooted phones: run any navigation app, such as Google Maps, right on the dashboard, without an API key. Every app you open fills the whole dashboard, and a thin line in each corner makes it small again. Light and dark follow the navigation app.</p></article>
       <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-car"/></svg></span>Full screen while driving</h3>
         <p>The car keeps the full-screen layout while you drive, so the map, the clock and the music stay on the whole screen for the entire trip instead of shrinking when you set off.</p></article>
       <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-clock"/></svg></span>Clock and weather</h3>
@@ -155,6 +157,8 @@
         <p>Tap the bolt on the map and green charger pins appear around you, with the nearest one chosen at once. Step through the others, see the drive time and connector types, and tap Start. While you are driving, the bolt adds the charger as a stop before your destination.</p></article>
       <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-apps"/></svg></span>App dock</h3>
         <p>A glass pill with round app icons, your voice assistant at the top and the app drawer at the bottom. The drawer has Personal and Work tabs; press and hold an app there to drag it onto the dock. Press and hold the dock to reorder or remove apps.</p></article>
+      <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg></span>Phone and Messages</h3>
+        <p>Call and text from the dashboard: recent calls, contacts and a keypad, and your SMS conversations. Messages from chat apps that arrive as notifications show up there too, and you can answer them.</p></article>
       <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-gauge"/></svg></span>Floating return button</h3>
         <p>When you open another app on the car screen, a small glass button stays on top. Tap it to come straight back to the cockpit. Drag it anywhere you like.</p></article>
       <article class="card glass reveal"><h3><span class="badge"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-glass"/></svg></span>Liquid glass design</h3>
@@ -250,6 +254,7 @@
     <details class="faq glass reveal"><summary>Why does the app use the package name com.baidu.BaiduMap?</summary><div class="a"><p>The car only lists apps it knows, and it only lets Baidu Maps keep the full screen while the car is moving. So from version 3.0 Xiaomi Cockpit uses the Baidu Maps package name, and the dashboard stays full screen on the move. The side effect is that it cannot be on the same phone as the real Baidu Maps or Mi Dashboard (which uses the same name): if one of them is installed, Android refuses the install with a "conflicting signatures" message. Uninstall them first. Versions before 3.0 used com.baidu.searchbox.</p></div></details>
     <details class="faq glass reveal"><summary>I have version 2. How do I move to 3.0?</summary><div class="a"><p>Version 3.0 has a new package name, so it installs as a new app and does not update the old one (the old app's update check says the update is for a different app). Move once: (1) in the old app open <b>Settings &gt; Backup &gt; Back up settings</b>, choose <b>With my API keys</b> and save the file; (2) uninstall the old Xiaomi Cockpit; (3) uninstall Baidu Maps and Mi Dashboard if they are on the phone; (4) install the new APK; (5) in the setup, on <b>Restore a backup?</b>, tap <b>Choose backup file</b> and pick the file. If your Google key is restricted to Android apps, add the package name com.baidu.BaiduMap to it in Google Cloud. See <a href="guide.html#move3">the guide</a>.</p></div></details>
     <details class="faq glass reveal"><summary>Do I need a Google API key?</summary><div class="a"><p>Not to see the map. The live Google map is built in. The key is needed for routes, search and traffic times (so Home, Work and search work), for turn-by-turn guidance, for the nearby chargers' details and for Google's weather. Without it weather comes from Open-Meteo and chargers from OpenStreetMap. Google gives a free monthly allowance and charges your own account above it only after you accept that in the app; the key stays on your phone. See <a href="guide.html#google-key">the guide</a>.</p></div></details>
+    <details class="faq glass reveal"><summary>What is Root mode, and do I need it?</summary><div class="a"><p>Only if your phone is rooted and you want to use a navigation app as the live map. You then need no API key: the app brings its own search, guidance and voice. The trade-off: the navigation app stays in its own space on the dashboard. The Immersive UI, with the map from edge to edge, needs an API service (Google or Yandex), which you can also choose in Root mode. Without root nothing changes for you. See <a href="guide.html#root">the guide</a>.</p></div></details>
     <details class="faq glass reveal"><summary>Can I use Yandex maps instead of Google?</summary><div class="a"><p>Yes. In <b>Settings &gt; Service &gt; API service</b> choose <b>Yandex</b> and add your own free Yandex MapKit key. You get Yandex's live map with traffic, place search, nearby chargers and a route preview with Yandex's travel time. There is no turn-by-turn guidance, because Yandex's free licence does not include it. See <a href="guide.html#yandex-key">the guide</a>.</p></div></details>
     <details class="faq glass reveal"><summary>Play Store wants to "update" the app to Baidu. What should I do?</summary><div class="a"><p>Install the newest Xiaomi Cockpit. Because the app uses a Baidu package name, Google Play may offer the real Baidu app as an update. Xiaomi Cockpit has a much higher internal version number, so the prompt goes away. Do not accept that "update".</p></div></details>
     <details class="faq glass reveal"><summary>How do I move my settings to a new phone or a new install?</summary><div class="a"><p>On the old phone open <b>Settings &gt; Backup &gt; Back up settings</b> and save the file, for example in Google Drive. On the new install the setup asks <b>Restore a backup?</b> after the permissions: tap <b>Choose backup file</b> and pick it. Your settings, dock, Home and Work, recent places and learned routes come back; Android asks for the permissions again. See <a href="guide.html#backup">the guide</a>.</p></div></details>
@@ -298,7 +303,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=202611061200" defer></script>
-<script src="assets/site.js?v=202611061200" defer></script>
+<script src="assets/i18n.js?v=202701010700" defer></script>
+<script src="assets/site.js?v=202701010700" defer></script>
 </body>
 </html>

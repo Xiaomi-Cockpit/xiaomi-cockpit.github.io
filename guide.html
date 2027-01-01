@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/brand/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://xiaomi-cockpit.github.io/assets/brand/icon-512.png">
-<link rel="stylesheet" href="assets/style.css?v=202611061200">
+<link rel="stylesheet" href="assets/style.css?v=202701010700">
 <script>
   (function () {
     try {
@@ -70,8 +70,10 @@
       <a class="sub" href="#usual-routes">Your usual routes</a>
       <a class="sub" href="#banner">Google's navigation screen</a>
       <a class="sub" href="#chargers">Nearby chargers</a>
+      <a href="#root">Root mode</a>
       <a href="#notifications">Phone notifications</a>
       <a href="#dock">The app dock</a>
+      <a href="#phone">Phone and Messages</a>
       <a href="#floating">Floating return button</a>
       <a href="#settings">Settings, one by one</a>
       <a href="#look">Looks and themes</a>
@@ -117,6 +119,8 @@
       <tr><td><b>Notifications</b></td><td>A quiet notification that keeps the floating button alive.</td></tr>
       <tr><td><b>Location (speed and map)</b></td><td>Your position for the live map, speed and navigation.</td></tr>
       <tr><td><b>Calendar (next events)</b></td><td>The next events on the clock card.</td></tr>
+      <tr><td><b>Contacts and calls</b></td><td>The Phone page: your contacts, recent calls and starting a call.</td></tr>
+      <tr><td><b>SMS</b></td><td>The Messages page: showing your SMS conversations and sending your answers.</td></tr>
       <tr><td><b>Install unknown apps</b></td><td>Only for updates from inside the app: Android asks you to allow it the first time you update. See <a href="#updates">Updating</a>.</td></tr>
     </table></div>
     <p><b>If a switch is greyed out:</b> open <b>App info</b> (the setup screen has a button for it), tap the three-dot menu at the top and choose <b>Unlock permissions</b>. HyperOS blocks some permissions for apps installed from a file until you do this.</p>
@@ -151,6 +155,7 @@
       <tr><td>Swipe a notification card up, or tap outside it</td><td>Dismisses the phone notification card.</td></tr>
       <tr><td>Press and hold the weather</td><td>Opens the settings at Weather.</td></tr>
       <tr><td>Tap the music widget (not a button)</td><td>Opens the music app.</td></tr>
+      <tr><td>Drag or tap a corner line (Root mode)</td><td>Outwards: full screen. Inwards: small again. A tap switches between the two. See <a href="#root">Root mode</a>.</td></tr>
       <tr><td>Press and hold the live map</td><td>Opens the settings at Service.</td></tr>
       <tr><td>Press and hold Home or Work in the search card</td><td>Choose that place on the map.</td></tr>
     </table></div>
@@ -285,6 +290,31 @@
       <li><b>While you drive a route</b>, the bolt button hides the route for a moment and the card says <b>Add</b>: the charger becomes a stop before your destination and the route is recalculated. If you cancel, the old route comes back.</li>
     </ul>
 
+    <!-- ===== root mode ===== -->
+    <h2 id="root">Root mode</h2>
+    <p>For rooted phones only, from version 6.0. In Root mode a real navigation app, such as Google Maps, runs on the dashboard as your live map, and every app you open fills the whole dashboard. No API key is needed. If your phone is not rooted, skip this section: nothing changes for you.</p>
+    <h3 id="root-on">Turn it on</h3>
+    <ol>
+      <li>Open <b>Settings &gt; Service &gt; Root mode</b>, or choose Root mode in the setup, right after the language.</li>
+      <li>Your root app asks on the phone whether Xiaomi Cockpit may use root. Allow it. The app then gives itself the permissions it needs; nothing is changed in the navigation app or the system.</li>
+      <li>If the navigation app is new on your phone, open it there once and allow it to use your location. The setup tells you when this is needed.</li>
+    </ol>
+    <h3 id="root-map">Two kinds of live map</h3>
+    <p>Choose with <b>Settings &gt; Service &gt; Live map</b>:</p>
+    <ul>
+      <li><b>Navigation app</b> (no key): the navigation app you opened last stays in the map's space, with its own search, guidance and voice. A soft blurred copy of it fills the background. The dashboard's own map buttons, turn banner, trip bar and speed bubble are not shown, because the app has its own. Light and dark follow the app, so there is no Theme setting, and the weather comes from Open-Meteo.</li>
+      <li><b>API service</b>: the dashboard's own map with the Immersive UI from edge to edge, its buttons and its navigation, exactly as without root. It uses your Google or Yandex key. Apps you open still fill the whole dashboard.</li>
+    </ul>
+    <div class="tip"><p><b>Good to know.</b> The map from edge to edge (Immersive UI) is only possible with an API service. A navigation app always stays in its own space, so that all of its buttons can be reached.</p></div>
+    <h3 id="root-apps">Open apps full screen</h3>
+    <ul>
+      <li>Tap any app on the dock or in the app drawer: it fills the whole dashboard.</li>
+      <li><b>Corner lines:</b> touch the screen and a thin line shows in each corner. Drag any of them inwards, or tap it, to make the app small. They fade after a few seconds. The first time, an animated finger shows you how.</li>
+      <li>With a navigation app as the map, drag a corner line of the map outwards, or tap it, to see it on the whole screen. Made small again, the map's space always shows the navigation app, whichever app you had open.</li>
+      <li>The back swipe goes back inside the open app first.</li>
+      <li>Some apps only support portrait and may show as a narrow strip in landscape.</li>
+    </ul>
+
     <!-- ===== notifications ===== -->
     <h2 id="notifications">Phone notifications</h2>
     <p>With <b>Notification access</b> allowed, a frosted glass card slides in at the top of the dashboard when your phone gets a notification, so you can see it on the car screen.</p>
@@ -305,6 +335,16 @@
       <li><b>Work profile and dual apps</b> are in the Work tab and open on the car screen like any other app.</li>
     </ul>
 
+    <!-- ===== phone ===== -->
+    <h2 id="phone">Phone and Messages</h2>
+    <p>The first two icons on the dock are always <b>Phone</b> and <b>Messages</b>. They open on the dashboard, over the live map.</p>
+    <ul>
+      <li><b>Phone:</b> recent calls, your contacts with a search, and a keypad. Tap a row to call. The call itself is shown by the phone's or the car's own call screen.</li>
+      <li><b>Messages:</b> your SMS conversations; read them and answer by typing or speaking.</li>
+      <li><b>Chat apps:</b> messages that arrive as notifications are listed too, and you can answer when the app allows it. Older messages are only in the chat app itself.</li>
+      <li>The permissions are asked when you first open each page. Calls, contacts and messages are read on the phone and are never sent to us.</li>
+    </ul>
+
     <!-- ===== floating ===== -->
     <h2 id="floating">Floating return button</h2>
     <p>When you open another app on the car screen, a small round glass button stays on top. Tap it once to come back to the cockpit; it blinks while it works and can take a second or two.</p>
@@ -322,7 +362,7 @@
     <div class="tablewrap"><table>
       <tr><th>Section</th><th>What is in it</th></tr>
       <tr><td><b>Permissions</b></td><td>Every permission and its state, and a shortcut to App info. See <a href="#permissions">Allow what it needs</a>.</td></tr>
-      <tr><td><b>Service</b></td><td><b>API service</b> (Google, Yandex or None) and <b>API status</b>: your key and its state (<i>Valid</i> in green, <i>Needs fixing</i> in red, <i>Not checked</i> and <i>Not added</i> in orange), your consent and withdrawing it. See <a href="#google-key">Get a Google key</a>.</td></tr>
+      <tr><td><b>Service</b></td><td><b>Root mode</b> and <b>Live map</b> (rooted phones, see <a href="#root">Root mode</a>). <b>API service</b> (Google, Yandex or None) and <b>API status</b>: your key and its state (<i>Valid</i> in green, <i>Needs fixing</i> in red, <i>Not checked</i> and <i>Not added</i> in orange), your consent and withdrawing it. See <a href="#google-key">Get a Google key</a>.</td></tr>
       <tr><td><b>Weather</b></td><td><b>Weather provider</b> (Google or Open-Meteo), <b>City</b> (search, or <b>Use my location</b>), <b>Weather animation</b>, <b>Weather animation override</b> and <b>Update frequency</b>.</td></tr>
       <tr><td><b>Map</b></td><td><b>Home</b> and <b>Work</b>, <b>Live traffic update</b> (Yandex) and <b>Route learning</b>. See <a href="#usual-routes">Your usual routes</a>.</td></tr>
       <tr><td><b>Music</b></td><td>The <b>Default music app</b>. The dock apps are set on the dashboard itself: press and hold the dock.</td></tr>
@@ -429,7 +469,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=202611061200" defer></script>
-<script src="assets/site.js?v=202611061200" defer></script>
+<script src="assets/i18n.js?v=202701010700" defer></script>
+<script src="assets/site.js?v=202701010700" defer></script>
 </body>
 </html>
